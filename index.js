@@ -26,6 +26,26 @@ app.post("/signup",async(req,res)=>{
     res.json({msg:"data saved",data})
 })
 
+app.get("/geted",async(req,res)=>{
+    let data = await signup.find()
+    res.json({msg:"data get successfully",data})
+})
+
+app.put("/up/:userid",async(req,res)=>{
+    let {userid}=req.params
+    let data = await signup.findByIdAndUpdate(userid)
+    data.Name=req.body.Name
+    data.Age = req.body.Age
+    await data.save()
+    res.json({msg:"data updated",data})
+})
+
+app.delete("/del/:userid",async(req,res)=>{
+    let {userid}=req.params
+    let data = await signup.findByIdAndDelete(userid)
+    res.json({msg:"data delted",data})
+})
+
 app.listen(port,()=>{
     console.log("server running",port)
 })
